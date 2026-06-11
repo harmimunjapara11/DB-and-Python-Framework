@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Profiles{% endblock %}
+
+{% block content %}
+
+<h1>Doctor Profiles</h1>
+
+<div class="doctors-grid">
+
+    {% for doctor in doctors %}
+
+    <div class="doctor-card">
+
+        <div class="doctor-card-header">
+
+            <div class="doctor-avatar">
+                {{ doctor.dname|first }}
+            </div>
+
+            <div class="doctor-header-info">
+                <div class="doctor-name">
+                    {{ doctor.dname }}
+                </div>
+
+                <span class="doctor-spec">
+                    {{ doctor.specialization }}
+                </span>
+            </div>
+
+        </div>
+
+        <div class="doctor-card-body">
+
+            <div class="doctor-detail-item">
+                <span class="detail-icon">🏥</span>
+                {{ doctor.hospital }}
+            </div>
+
+            <div class="doctor-detail-item">
+                <span class="detail-icon">📞</span>
+                {{ doctor.mobile }}
+            </div>
+
+            <div class="doctor-detail-item">
+                <span class="detail-icon">📧</span>
+                {{ doctor.email }}
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

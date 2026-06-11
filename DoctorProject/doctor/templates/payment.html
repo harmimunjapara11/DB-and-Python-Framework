@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Payment History
+{% endblock %}
+
+{% block content %}
+
+<h1>Payment History</h1>
+
+<div class="table-responsive">
+
+    <table class="styled-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>1</td>
+                <td>Dr. Riya Patel</td>
+                <td>₹500</td>
+                <td>10-06-2026</td>
+                <td>
+                    <span class="badge badge-success">
+                        Paid
+                    </span>
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

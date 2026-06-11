@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Doctor{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+
+    <div class="form-card">
+
+        <div class="form-header">
+            <h2> Edit Doctor</h2>
+            <p>Update doctor information</p>
+        </div>
+
+        <form method="POST" action="{% url 'doctor_update' doctor.id %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Doctor Name</label>
+                {{ form.dname }}
+            </div>
+
+            <div class="form-group">
+                <label>Specialization</label>
+                {{ form.specialization }}
+            </div>
+
+            <div class="form-group">
+                <label>Hospital Name</label>
+                {{ form.hospital }}
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                {{ form.mobile }}
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                {{ form.email }}
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:20px;">
+
+                <button type="submit" class="btn btn-success btn-full">
+                    ✅ Update Doctor
+                </button>
+
+                <a href="{% url 'home' %}" class="btn btn-secondary btn-full">
+                    ↩ Back
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

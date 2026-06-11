@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Doctor Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-title-row">
+    <h1>Doctor Dashboard</h1>
+
+    <a href="{% url 'insert_doctor' %}" class="btn btn-primary">
+        Add Doctor
+    </a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">👨‍⚕️</div>
+        <div class="stat-info">
+            <div class="stat-label">Total Doctors</div>
+            <div class="stat-value">{{ doctors|length }}</div>
+        </div>
+    </div>
+
+</div>
+
+<h2>Doctor List</h2>
+
+<div class="doctors-grid">
+
+{% for doctor in doctors %}
+
+<div class="doctor-card">
+
+    <div class="doctor-card-header">
+
+        <div class="doctor-avatar">
+            {{ doctor.dname|first }}
+        </div>
+
+        <div class="doctor-header-info">
+            <div class="doctor-name">
+                {{ doctor.dname }}
+            </div>
+
+            <div class="doctor-spec">
+                {{ doctor.specialization }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="doctor-card-body">
+
+        <div class="doctor-detail-item">
+            <span class="detail-icon">📞</span>
+            {{ doctor.mobile }}
+        </div>
+
+        <div class="doctor-detail-item">
+            <span class="detail-icon">✉️</span>
+            {{ doctor.email }}
+        </div>
+
+    </div>
+
+    <div class="doctor-card-footer">
+
+        <a href="{% url 'doctor_edit' doctor.id %}"
+           class="btn btn-primary btn-sm">
+           Edit
+        </a>
+
+        <a href="{% url 'doctor_delete' doctor.id %}"
+           class="btn btn-danger btn-sm">
+           Delete
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
